@@ -2,6 +2,7 @@
 import os
 import re
 from pathlib import Path
+from typing import Optional
 
 import yaml
 
@@ -45,7 +46,7 @@ def get_project_root() -> Path:
     return Path(__file__).parent.parent
 
 
-def get_test_data(module: str, case_name: str = None) -> dict:
+def get_test_data(module: str, case_name: str = None) -> Optional[dict]:
     """获取测试数据
 
     Args:
