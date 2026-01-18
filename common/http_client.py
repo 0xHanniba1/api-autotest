@@ -11,6 +11,8 @@ logger = logging.getLogger(__name__)
 class HttpClient:
     """HTTP 客户端，封装 requests 库"""
 
+    SENSITIVE_HEADERS = {'Authorization', 'X-API-Key', 'Cookie', 'X-Auth-Token'}
+
     def __init__(self, base_url: str, timeout: int = 30):
         """初始化
 
@@ -69,10 +71,16 @@ class HttpClient:
     def _attach_to_allure(self, method: str, url: str, kwargs: dict, response: requests.Response):
         """将请求和响应附加到 Allure 报告"""
         try:
+            # Mask sensitive headers
+            headers_copy = dict(self.session.headers)
+            for key in self.SENSITIVE_HEADERS:
+                if key in headers_copy:
+                    headers_copy[key] = '***MASKED***'
+
             request_info = {
                 "method": method,
                 "url": url,
-                "headers": dict(self.session.headers),
+                "headers": headers_copy,
                 "body": kwargs.get('json') or kwargs.get('data')
             }
             allure.attach(
