@@ -1,0 +1,10 @@
+base_url: https://api.example.com
+
+# 生产环境通常不配置数据库直连
+# db:
+#   host: ...
+
+auth:
+  login_url: /api/v1/login
+  username: ${PROD_USERNAME}
+  password: ${PROD_PASSWORD}

@@ -63,3 +63,36 @@ def get_test_data(module: str, case_name: str = None) -> Optional[dict]:
     if case_name:
         return data.get(case_name)
     return data
+
+
+def load_config(env: str = None, config_path: str = None) -> dict:
+    """加载配置
+
+    优先级：env 参数 > API_ENV 环境变量 > config.yaml 中的 env
+
+    Args:
+        env: 环境名称（dev/test/prod）
+        config_path: 配置目录路径，默认为项目根目录下的 config
+
+    Returns:
+        合并后的配置字典
+    """
+    if config_path is None:
+        config_path = str(get_project_root() / 'config')
+
+    # 加载主配置
+    main_config_path = os.path.join(config_path, 'config.yaml')
+    config = load_yaml(main_config_path)
+
+    # 确定环境
+    if env is None:
+        env = os.environ.get('API_ENV', config.get('env', 'test'))
+    config['env'] = env
+
+    # 加载环境配置
+    env_config_path = os.path.join(config_path, 'env', f'{env}.yaml')
+    if os.path.exists(env_config_path):
+        env_config = load_yaml(env_config_path)
+        config.update(env_config)
+
+    return config

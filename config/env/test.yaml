@@ -1,0 +1,13 @@
+base_url: https://api-test.example.com
+
+db:
+  host: 127.0.0.1
+  port: 3306
+  user: root
+  password: ${DB_PASSWORD}
+  database: test_db
+
+auth:
+  login_url: /api/v1/login
+  username: test_user
+  password: ${TEST_PASSWORD}
